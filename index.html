@@ -75,11 +75,12 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .daddr .abtn{margin-top:14px;display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 
 /* ===== grid (full width) ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:48px 18px;padding:32px 32px 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:48px 18px;padding:32px 32px 80px;transition:grid-template-columns .45s ease}
 @media(max-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(3,1fr);gap:28px 12px;padding:24px 14px 60px}}
-@media(max-width:540px){.grid{grid-template-columns:repeat(3,1fr);gap:22px 8px;padding:16px 10px 50px}.tbtn span.lbl{display:none}.hero,.toolbar,.topbar .in{padding-left:16px;padding-right:16px}}
+@media(max-width:540px){.grid{grid-template-columns:repeat(3,1fr);gap:22px 6px;padding:16px 6px 50px}.tbtn span.lbl{display:none}.hero,.toolbar,.topbar .in{padding-left:10px;padding-right:10px}.topbar .in{gap:8px}.tcount{white-space:nowrap}}
 @media(max-width:540px){.badge{top:6px;left:6px;font-size:8px;padding:3px 6px;letter-spacing:.08em}.fav{top:5px;right:5px;width:26px;height:26px;font-size:12px}.info{padding-top:7px}.brand{font-size:8px;letter-spacing:.08em}.name{font-size:10px;margin-top:2px}.price{margin-top:4px;font-size:11px}.price s{margin-left:4px}}
+@media(max-width:540px){.searchbox{position:fixed;top:70px;left:8px;right:8px;width:auto;margin:0;opacity:0;transform:translateY(-8px);pointer-events:none;z-index:70;transition:opacity .3s ease,transform .3s ease}.searchbox.open{width:auto;opacity:1;transform:translateY(0);pointer-events:auto;padding:0 16px}.searchbox input{width:100%}body.searching .grid{grid-template-columns:repeat(4,1fr);gap:16px 5px;padding:14px 4px 50px}body.searching .name{font-size:9px}body.searching .brand{font-size:7px}body.searching .price{font-size:10px}body.searching .fav{width:20px;height:20px;font-size:10px}body.searching .badge{font-size:7px;padding:2px 4px}}
 .card{position:relative;cursor:pointer}
 .ph{position:relative;aspect-ratio:3/4;background:#f4f4f2;overflow:hidden;border-radius:10px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
@@ -454,6 +455,7 @@ document.querySelectorAll(".js-foot").forEach(a=>a.addEventListener("click",e=>{
 /* search */
 const sbox=document.getElementById("searchbox");
 document.getElementById("searchBtn").addEventListener("click",()=>{sbox.classList.toggle("open");
+  document.body.classList.toggle("searching",sbox.classList.contains("open"));
   if(sbox.classList.contains("open"))setTimeout(()=>document.getElementById("q").focus(),320);});
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 
